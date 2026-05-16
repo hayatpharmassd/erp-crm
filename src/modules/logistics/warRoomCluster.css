@@ -1,0 +1,23 @@
+@keyframes war-room-teal-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55);
+    opacity: 0.85;
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(20, 184, 166, 0);
+    opacity: 0.35;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+    opacity: 0.85;
+  }
+}
+
+.war-room-cluster-pulse {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.45) 0%, rgba(20, 184, 166, 0.12) 55%, transparent 72%);
+  border: 2px solid rgba(45, 212, 191, 0.9);
+  border-radius: 50%;
+  animation: war-room-teal-pulse 2s ease-out infinite;
+  pointer-events: auto;
+  cursor: pointer;
+}

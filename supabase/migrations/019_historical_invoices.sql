@@ -1,0 +1,28 @@
+-- Migration: 019_historical_invoices.sql
+-- Purpose:   Historical invoice data (173 customers with invoices, 393 invoices)
+--            imported directly via Supabase SQL Editor from ERP export.
+--            This file is a placeholder so migration history stays consistent.
+--            The actual data was loaded by the import_erp_invoices() RPC and
+--            direct SQL executed in the dashboard on 2026-05-12.
+--
+-- Also applied in this migration:
+--   1. v_customer_outstanding recreated with total_invoices column
+--      (enables filtering customers to only those with at least one invoice)
+--   2. customer_type set to 'wholesale' for customers matching pharma/medical
+--      keyword patterns (354 wholesale, 165 retail out of 519 total)
+--
+-- This migration is marked as applied via:
+--   supabase migration repair --status applied 019_historical_invoices
+
+-- v_customer_outstanding with total_invoices column (already applied):
+-- DROP VIEW IF EXISTS public.v_customer_outstanding;
+-- CREATE VIEW public.v_customer_outstanding WITH (security_invoker = true) AS
+-- SELECT c.id, c.name, c.customer_type, c.contact_number, c.location, c.is_active,
+--   count(i.id) AS total_invoices,
+--   count(i.id) FILTER (WHERE i.payment_status NOT IN ('paid','written_off')) AS open_invoices,
+--   coalesce(sum(i.balance_due) FILTER (WHERE i.payment_status NOT IN ('paid','written_off')), 0) AS total_outstanding,
+--   min(i.invoice_date) FILTER (WHERE i.payment_status NOT IN ('paid','written_off')) AS oldest_due_date,
+--   max(i.invoice_date) FILTER (WHERE i.payment_status NOT IN ('paid','written_off')) AS latest_due_date
+-- FROM public.customers c LEFT JOIN public.invoices i ON i.customer_id = c.id
+-- GROUP BY c.id, c.name, c.customer_type, c.contact_number, c.location, c.is_active
+-- ORDER BY total_outstanding DESC;

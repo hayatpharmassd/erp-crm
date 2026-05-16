@@ -1,0 +1,9 @@
+-- =============================================================
+-- Migration: 005_seed_accounts.sql
+-- Purpose:   Default chart of accounts seed.
+--
+-- Accounts were already seeded at the end of 001_core_schema.sql.
+-- This file is intentionally a no-op — kept as a placeholder so
+-- the migration history is complete and the file can be filled
+-- in if the seed needs to be extended in future.
+-- =============================================================
